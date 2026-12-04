@@ -22,6 +22,8 @@ acceptable changelog line.
 
 ## [Unreleased]
 
+## [0.4.174] - 2026-12-04
+
 ### Documentation
 
 - **Vendor index re-diffed 2026-12-04** (the weekly inventory check failed on 2026-11-30).
