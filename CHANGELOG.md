@@ -22,6 +22,15 @@ acceptable changelog line.
 
 ## [Unreleased]
 
+### Documentation
+
+- **Vendor index re-diffed 2026-12-04** (the weekly inventory check failed on 2026-11-30).
+  On Broker API (FD), Webull renamed its `event-live-data` page to `event-live-data-list`
+  and added `list-commission-templates`, a broker's fee schedules for its end users. Both
+  are on the Broker API host this package does not use, so no `capabilities/0` claim
+  changed. `endpoint-pages.txt` and `endpoint-inventory.md` record the change (Broker API
+  (FD) 82 endpoints, 268 in total).
+
 ## [0.4.173] - 2026-11-23
 
 ### Documentation

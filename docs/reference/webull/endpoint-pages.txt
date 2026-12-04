@@ -206,6 +206,25 @@
 # being a separate product this package cannot reach; it is recorded there by name. No
 # `capabilities/0` declaration rests on any of these pages being absent.
 #
+# ## Re-diffed 2026-12-04 — two pages appeared, one vanished; no claim changed
+#
+# The weekly check flagged this on 2026-11-30. Both new pages were read before this file
+# was touched. Both are served from `broker-api.webull.com` (sandbox:
+# `broker-api.sandbox.webull.com`), the Broker API host this package does not use.
+#
+#   * `broker-fd-api/event-live-data` now answers 404 and `broker-fd-api/event-live-data-list`
+#     appeared: "List Event Live Data", `GET /market-data/event-contracts/live-data/list`
+#     (live scores, game clock and winner for up to 30 milestone ids). This reads as a rename
+#     of the page. The old page could not be re-read, so whether its path also changed is
+#     not known.
+#   * `broker-fd-api/list-commission-templates` is new: `GET
+#     /broker/accounts/commission-templates/list`, the fee schedules a broker can assign to
+#     its end users. It is a broker-to-end-user fee setting, not this package's account fee
+#     tier, so `get_fees/2` is unaffected.
+#
+# Neither page states a rate limit. Nothing in `lib/` or in this package's other docs cites
+# either path. No `capabilities/0` declaration rests on these pages being absent.
+#
 account-balance
 account-list
 account-position
@@ -260,7 +279,7 @@ broker-fd-api/document-upload
 broker-fd-api/event-contract-instruments
 broker-fd-api/event-contract-market-data
 broker-fd-api/event-game-stats
-broker-fd-api/event-live-data
+broker-fd-api/event-live-data-list
 broker-fd-api/event-markets-bars-list
 broker-fd-api/event-markets-bars-list-by-event
 broker-fd-api/event-markets-depths-list
@@ -281,6 +300,7 @@ broker-fd-api/instruments
 broker-fd-api/journals
 broker-fd-api/list-accounts
 broker-fd-api/list-ach-relationships
+broker-fd-api/list-commission-templates
 broker-fd-api/list-enums
 broker-fd-api/list-linked-bank-accounts
 broker-fd-api/list-stock-instruments
